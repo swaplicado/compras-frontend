@@ -285,7 +285,7 @@ const constants = {
     AETH_ID_LOCAL: 459,
     AMESA_ID_LOCAL: 253,
 
-    USERS_CAN_CONFIG: [460, 462, 463]
+    USERS_CAN_CONFIG: [460, 462, 463, 3047]
 }
 
 export default constants;
