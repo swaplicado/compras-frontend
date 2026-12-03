@@ -1173,3 +1173,17 @@ Cambios:
 - Añadido el rol de contadores para habilitar el menu de configuracion
 
 ----------------------------------------
+
+========================================
+RELEASE
+Fecha: 03-12-2026
+Autor: Adrián Alejandro Avilés Gómez
+========================================
+
+Resumen:
+- Si el campo areas solo tiene una que se seleccione automaticamente
+
+Cambios:
+- Si el campo areas solo tiene una que se seleccione automaticamente
+
+----------------------------------------

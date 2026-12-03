@@ -612,6 +612,13 @@ export const InvoiceDialog = ({
         setFormErrors((prev: any) => ({ ...prev, area: false }));
     };
 
+    // Si solo hay un área disponible, se preselecciona automáticamente
+    useEffect(() => {
+        if (dialogMode === 'create' && lAreas?.length === 1 && !oArea) {
+            handleSelectArea(lAreas[0]);
+        }
+    }, [lAreas, oArea, dialogMode]);
+
     const handleReview = async (reviewOption: string) => {
         try {
             setLoading?.(true);
