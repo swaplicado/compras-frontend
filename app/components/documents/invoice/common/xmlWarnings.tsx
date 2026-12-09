@@ -6,10 +6,31 @@ interface XmlWarningsProps {
     xmlValidateErrors: any
 }
 
+const renderMessage = (message: any) => {
+    if (typeof message !== 'string') return message;
+
+    const lines = message.split('\n').map((l) => l.trim()).filter((l) => l.length > 0);
+    const mainText = lines.filter((l) => !l.startsWith('•')).join(' ');
+    const bullets = lines.filter((l) => l.startsWith('•')).map((l) => l.replace(/^•\s*/, ''));
+
+    if (bullets.length === 0) return message;
+
+    return (
+        <>
+            {mainText}
+            <ul className="mt-1 mb-0">
+                {bullets.map((bullet, i) => (
+                    <li key={i}>{bullet}</li>
+                ))}
+            </ul>
+        </>
+    );
+};
+
 export const XmlWarnings = ( props: XmlWarningsProps ) => {
     const { t } = useTranslation('invoices');
     const { t: tCommon } = useTranslation('common');
-    
+
     return (
         <>
             {(props.xmlValidateErrors.warnings?.length > 0 || props.xmlValidateErrors.extraWarnings?.length > 0) && (
@@ -31,14 +52,14 @@ export const XmlWarnings = ( props: XmlWarningsProps ) => {
                                     <li key={index} className="col-12 md:col-12">
                                         <i className='bx bxs-error' style={{color: '#FFD700'}}></i>
                                         &nbsp;&nbsp;
-                                        {warnings}
+                                        {renderMessage(warnings)}
                                     </li>
                                 ))}
                                 {props.xmlValidateErrors.extraWarnings?.map((warnings: any, index: number) => (
                                     <li key={index} className="col-12 md:col-12">
                                         <i className='bx bxs-error' style={{color: '#FFD700'}}></i>
                                         &nbsp;&nbsp;
-                                        {warnings}
+                                        {renderMessage(warnings)}
                                     </li>
                                 ))}
                             </ul>
@@ -70,7 +91,7 @@ export const XmlWarnings = ( props: XmlWarningsProps ) => {
                                 ).map((error: any, index: number) => (
                                     <li key={index} className="col-12 md:col-12 text-red-500">
                                         <i className='pi pi-times' style={{color: 'red'}}></i>
-                                        &nbsp;&nbsp;{error}
+                                        &nbsp;&nbsp;{renderMessage(error)}
                                     </li>
                                 ))}
                             </ul>
